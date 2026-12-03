@@ -1,0 +1,14 @@
+,Antes (crudo),Después (limpio)
+Filas,"121,853","75,189"
+Columnas,22,26
+Celdas nulas,"226,813",0
+Duplicados,0,0
+% pagos con tarjeta,64.8 %,100.0 %
+Fecha mínima,2009-01-01 01:35:31,2026-01-01 00:04:26
+Fecha máxima,2026-03-31 23:57:29,2026-03-31 23:57:29
+Distancia mín / máx (millas),"0.00 / 179,830.92",0.01 / 23.53
+Tarifa mín / máx (USD),-160.00 / 960.00,1.00 / 120.00
+Duración mín / máx (min),"-57.0 / 1,439.8",1.0 / 176.1
+Distancia media (millas),15.18,2.61
+Tarifa media (USD),16.12,16.79
+% propina ≥ 25 % (tarjeta),41.1 %,41.8 %
