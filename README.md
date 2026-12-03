@@ -58,13 +58,20 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Los notebooks se corren en orden: 01 → 02 → 03. Cada uno lee los archivos con rutas relativas a `notebooks/`.
+Los notebooks se corren en orden: 01 → 02 → 03. Cada uno lee los archivos con rutas relativas a `notebooks/`. El 03 también se puede abrir en Google Colab: su primera celda clona el repo.
+
+El informe y las diapositivas se generan a partir de lo que guardan los notebooks en `figuras/`:
+
+```bash
+pip install weasyprint python-pptx pillow
+python informe/generar.py
+```
 
 ## Reglas para mantenerlo simple
 
-- **Modelos:** Dummy (línea base), Regresión logística y Random Forest. Nada más.
+- **Modelos:** primero Dummy, Regresión logística y Random Forest con 12 variables. Después se compararon 8 modelos con 25 variables (ver el notebook 03).
 - **Transformación:** `log1p` en distancia, tarifa y duración, y `StandardScaler`.
-- **División:** 70 / 15 / 15 estratificada, con `random_state=42`.
+- **División:** 75 % entrenamiento / 25 % prueba, estratificada, con `random_state=42`. La validación se hace con validación cruzada de 5 pliegues dentro del entrenamiento.
 - **Todo número, gráfica o conclusión del informe debe salir de una celda ejecutada.** Nada de cifras escritas a mano.
 - Antes de hacer push: *Reiniciar y ejecutar todo*, y que el notebook corra sin errores.
 
@@ -74,5 +81,6 @@ Los notebooks se corren en orden: 01 → 02 → 03. Cada uno lee los archivos co
 datos/crudos/      datos originales (no se modifican)
 datos/             datos_limpios.parquet, datos_preparados.parquet
 notebooks/         01, 02, 03
-figuras/           gráficas que van al informe
+figuras/           gráficas y tablas que van al informe
+informe/           informe.pdf, presentacion.pptx y generar.py
 ```

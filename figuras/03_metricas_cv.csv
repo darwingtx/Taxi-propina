@@ -1,0 +1,6 @@
+,accuracy,precision,recall,f1,roc_auc,accuracy entrenamiento,desv. accuracy
+Dummy (clase mayoritaria),0.582,0.0,0.0,0.0,0.5,0.582,0.0
+Regresión logística,0.648,0.611,0.435,0.508,0.674,0.648,0.002
+Random Forest (max_depth=8),0.7,0.675,0.545,0.603,0.747,0.71,0.003
+Random Forest (max_depth=12),0.709,0.671,0.598,0.632,0.756,0.753,0.002
+Random Forest (sin límite),0.679,0.628,0.574,0.599,0.72,0.999,0.004
