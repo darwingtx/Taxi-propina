@@ -1,0 +1,28 @@
+pregunta,grupo,viajes,% generosa,% sin propina,propina mediana $,propina mediana % del total
+Destino aeropuerto,Aeropuerto,2760,60.7,7.2,5.62,20.0
+Destino aeropuerto,Otro destino,72429,41.1,8.2,3.0,20.0
+Día,Domingo,8063,37.1,8.0,3.0,20.0
+Día,Jueves,12671,43.8,8.3,3.13,20.0
+Día,Lunes,10006,42.6,7.7,3.0,20.0
+Día,Martes,11998,43.0,7.4,3.08,20.0
+Día,Miércoles,11514,42.7,8.1,3.08,20.0
+Día,Sábado,9224,37.7,9.0,3.0,20.0
+Día,Viernes,11713,43.5,8.9,3.05,20.0
+Velocidad (tráfico),10–15 mph,24691,45.4,7.9,3.0,20.0
+Velocidad (tráfico),5–10 mph,36908,41.1,7.8,3.0,20.0
+Velocidad (tráfico),< 5 mph,3239,34.1,10.1,3.15,20.0
+Velocidad (tráfico),> 15 mph,10351,38.3,9.7,4.92,20.0
+Borough de destino,Bronx,878,22.7,24.5,3.0,19.5
+Borough de destino,Brooklyn,8641,34.1,7.7,3.1,20.0
+Borough de destino,Desconocido,491,34.8,11.8,3.7,17.8
+Borough de destino,EWR,26,19.2,15.4,22.48,20.0
+Borough de destino,Manhattan,50827,43.1,6.6,3.05,20.0
+Borough de destino,Queens,14305,43.5,13.0,3.0,20.0
+Borough de destino,Staten Island,21,23.8,28.6,3.25,12.7
+Entra a la zona de congestión,No,68555,42.6,8.4,3.0,20.0
+Entra a la zona de congestión,Sí,6634,33.9,5.8,5.87,20.0
+Pasajeros,0,1202,27.0,8.1,3.0,18.3
+Pasajeros,1,61811,42.1,8.3,3.05,20.0
+Pasajeros,2,7960,39.4,7.6,3.22,20.0
+Pasajeros,3,623,36.6,8.8,3.19,20.0
+Pasajeros,4 o más,3593,48.3,7.3,3.0,20.0

@@ -1,0 +1,171 @@
+{
+ "filas": 75189,
+ "variables_base": 12,
+ "pct_clase1": 41.8,
+ "filas_train": 56391,
+ "filas_test": 18798,
+ "cv_base": {
+  "Dummy (clase mayoritaria)": {
+   "accuracy": 0.582,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "roc_auc": 0.5,
+   "accuracy entrenamiento": 0.582,
+   "desv. accuracy": 0.0
+  },
+  "Regresión logística": {
+   "accuracy": 0.648,
+   "precision": 0.611,
+   "recall": 0.435,
+   "f1": 0.508,
+   "roc_auc": 0.674,
+   "accuracy entrenamiento": 0.648,
+   "desv. accuracy": 0.002
+  },
+  "Random Forest (max_depth=8)": {
+   "accuracy": 0.7,
+   "precision": 0.675,
+   "recall": 0.545,
+   "f1": 0.603,
+   "roc_auc": 0.747,
+   "accuracy entrenamiento": 0.71,
+   "desv. accuracy": 0.003
+  },
+  "Random Forest (max_depth=12)": {
+   "accuracy": 0.709,
+   "precision": 0.671,
+   "recall": 0.598,
+   "f1": 0.632,
+   "roc_auc": 0.756,
+   "accuracy entrenamiento": 0.753,
+   "desv. accuracy": 0.002
+  },
+  "Random Forest (sin límite)": {
+   "accuracy": 0.679,
+   "precision": 0.628,
+   "recall": 0.574,
+   "f1": 0.599,
+   "roc_auc": 0.72,
+   "accuracy entrenamiento": 0.999,
+   "desv. accuracy": 0.004
+  }
+ },
+ "mejor_base": "Random Forest (max_depth=12)",
+ "test_base": {
+  "accuracy": 0.706,
+  "precision": 0.667,
+  "recall": 0.594,
+  "f1": 0.628,
+  "roc_auc": 0.75
+ },
+ "accuracy_dummy_test": 0.582,
+ "variables_final": 25,
+ "cv_25": {
+  "Random Forest (max_depth=12)": {
+   "accuracy": 0.769,
+   "precision": 0.715,
+   "recall": 0.744,
+   "f1": 0.729,
+   "roc_auc": 0.799,
+   "accuracy entrenamiento": 0.784,
+   "desv. accuracy": 0.002
+  },
+  "HistGradientBoosting": {
+   "accuracy": 0.768,
+   "precision": 0.714,
+   "recall": 0.744,
+   "f1": 0.729,
+   "roc_auc": 0.798,
+   "accuracy entrenamiento": 0.773,
+   "desv. accuracy": 0.001
+  },
+  "XGBoost": {
+   "accuracy": 0.769,
+   "precision": 0.719,
+   "recall": 0.736,
+   "f1": 0.727,
+   "roc_auc": 0.8,
+   "accuracy entrenamiento": 0.792,
+   "desv. accuracy": 0.003
+  },
+  "LightGBM": {
+   "accuracy": 0.769,
+   "precision": 0.721,
+   "recall": 0.731,
+   "f1": 0.726,
+   "roc_auc": 0.801,
+   "accuracy entrenamiento": 0.809,
+   "desv. accuracy": 0.003
+  },
+  "Red neuronal MLP (256, 128, 64)": {
+   "accuracy": 0.761,
+   "precision": 0.709,
+   "recall": 0.729,
+   "f1": 0.719,
+   "roc_auc": 0.789,
+   "accuracy entrenamiento": 0.768,
+   "desv. accuracy": 0.002
+  },
+  "Red neuronal MLP (64, 32)": {
+   "accuracy": 0.76,
+   "precision": 0.709,
+   "recall": 0.725,
+   "f1": 0.717,
+   "roc_auc": 0.787,
+   "accuracy entrenamiento": 0.764,
+   "desv. accuracy": 0.002
+  },
+  "KNN (k=25)": {
+   "accuracy": 0.746,
+   "precision": 0.701,
+   "recall": 0.686,
+   "f1": 0.693,
+   "roc_auc": 0.779,
+   "accuracy entrenamiento": 0.757,
+   "desv. accuracy": 0.003
+  },
+  "Regresión logística": {
+   "accuracy": 0.726,
+   "precision": 0.715,
+   "recall": 0.574,
+   "f1": 0.637,
+   "roc_auc": 0.772,
+   "accuracy entrenamiento": 0.727,
+   "desv. accuracy": 0.001
+  }
+ },
+ "mejor": "Random Forest (max_depth=12)",
+ "test_final": {
+  "accuracy": 0.761,
+  "precision": 0.706,
+  "recall": 0.734,
+  "f1": 0.72,
+  "roc_auc": 0.794
+ },
+ "matriz_confusion": {
+  "vn": 8537,
+  "fp": 2398,
+  "fn": 2095,
+  "vp": 5768
+ },
+ "top_variables": {
+  "ratio_total_tarifa": 0.363,
+  "recargos": 0.097,
+  "log_duracion_min": 0.092,
+  "log_fare_amount": 0.09,
+  "extra": 0.072
+ },
+ "mediana_pct_total": 20.0,
+ "acc_max_solo_ratio": 0.754,
+ "grupo_ejemplo": {
+  "viajes": 535,
+  "pct_clase1": 69.9,
+  "tarifa_media": 10.75,
+  "distancia_media": 1.56,
+  "total_sin_propina_medio": 17.65
+ },
+ "mediana_pct_tarifa": 23.6,
+ "propina_media": 3.65,
+ "propina_total": 274134.31
+}
