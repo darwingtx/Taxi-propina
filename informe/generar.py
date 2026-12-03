@@ -245,8 +245,16 @@ HTML(string=html).write_pdf(OUT / "informe.pdf")
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
 
-NEGRO, GRIS = RGBColor(0, 0, 0), RGBColor(0x55, 0x55, 0x55)
+# paleta de las diapositivas: verdes y blanco (el informe PDF sigue en blanco y negro)
+VERDE_OSCURO, VERDE, VERDE_CLARO, MENTA = RGBColor(0x1B, 0x5E, 0x20), RGBColor(0x2E, 0x7D, 0x32), RGBColor(0xE8, 0xF5, 0xE9), RGBColor(0xA5, 0xD6, 0xA7)
+BLANCO, NEGRO, GRIS = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0x1F, 0x2D, 0x27), RGBColor(0x4E, 0x6E, 0x58)
+
+def rect(s, x, y, w, h, color):
+    r = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    r.fill.solid(); r.fill.fore_color.rgb = color; r.line.fill.background()
+    return r
 prs = Presentation(); prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 VACIA = prs.slide_layouts[6]
 
@@ -259,9 +267,10 @@ def texto(s, x, y, w, h, lineas, tam=20, negrita=False, color=NEGRO):
 
 def diapo(titulo, quien=None):
     s = prs.slides.add_slide(VACIA)
-    texto(s, 0.6, 0.35, 12, 0.9, titulo, 30, True)
-    s.shapes.add_connector(1, Inches(0.6), Inches(1.2), Inches(12.7), Inches(1.2)).line.color.rgb = NEGRO
-    if quien: texto(s, 0.6, 6.95, 12, 0.4, f"Presenta: {quien}", 11, color=GRIS)
+    rect(s, 0, 0, 13.333, 1.15, VERDE_OSCURO); rect(s, 0, 1.15, 13.333, 0.07, MENTA)
+    texto(s, 0.6, 0.22, 12, 0.8, titulo, 30, True, BLANCO)
+    rect(s, 0, 7.3, 13.333, 0.2, VERDE_CLARO)
+    if quien: texto(s, 0.6, 6.9, 12, 0.4, f"Presenta: {quien}", 11, color=GRIS)
     return s
 
 def ptabla(s, df, x, y, w, formatos=None, indice=True, tam=13):
@@ -275,20 +284,21 @@ def ptabla(s, df, x, y, w, formatos=None, indice=True, tam=13):
     for i, f in enumerate(filas):
         for j, v in enumerate(f):
             c = t.cell(i, j); c.text = str(v); c.fill.solid()
-            c.fill.fore_color.rgb = RGBColor(0xDD, 0xDD, 0xDD) if i == 0 else RGBColor(0xFF, 0xFF, 0xFF)
+            c.fill.fore_color.rgb = VERDE if i == 0 else (VERDE_CLARO if i % 2 == 0 else BLANCO)
             for p in c.text_frame.paragraphs:
-                p.font.size, p.font.color.rgb, p.font.bold = Pt(tam), NEGRO, i == 0
+                p.font.size, p.font.color.rgb, p.font.bold = Pt(tam), BLANCO if i == 0 else NEGRO, i == 0
 
 def pimg(s, nombre, x, y, w=None, h=None):
     s.shapes.add_picture(str(bn(nombre)), Inches(x), Inches(y), Inches(w) if w else None, Inches(h) if h else None)
 
 s = prs.slides.add_slide(VACIA)
-texto(s, 0.8, 2.2, 11.7, 1.5, "¿Deja el pasajero una propina generosa?", 40, True)
-texto(s, 0.8, 3.6, 11.7, 1, "Parcial de Aprendizaje de Máquinas · Taxis verdes de Nueva York, enero–marzo 2026", 20, color=GRIS)
-texto(s, 0.8, 4.6, 11.7, 1, " · ".join(INTEGRANTES), 18)
+rect(s, 0, 0, 13.333, 7.5, VERDE_OSCURO); rect(s, 0.8, 3.45, 2.5, 0.08, MENTA)
+texto(s, 0.8, 2.0, 11.7, 1.5, "¿Deja el pasajero una propina generosa?", 40, True, BLANCO)
+texto(s, 0.8, 3.7, 11.7, 1, "Parcial de Aprendizaje de Máquinas · Taxis verdes de Nueva York, enero–marzo 2026", 20, color=MENTA)
+texto(s, 0.8, 4.7, 11.7, 1, " · ".join(INTEGRANTES), 18, color=BLANCO)
 
 s = diapo("La pregunta", INTEGRANTES[0])
-texto(s, 0.6, 1.5, 12, 1, "Para cada viaje pagado con tarjeta: ¿la propina fue al menos el 25 % de la tarifa?", 24, True)
+texto(s, 0.6, 1.5, 12, 1, "Para cada viaje pagado con tarjeta: ¿la propina fue al menos el 25 % de la tarifa?", 24, True, VERDE_OSCURO)
 texto(s, 0.6, 2.5, 6, 3, [f"Clase 1 (sí): {p1(R['pct_clase1'])} de los viajes",
                           f"Clase 0 (no): {p1(100 - R['pct_clase1'])}",
                           f"Propina mediana: {p1(R['mediana_pct_tarifa'])} de la tarifa",
