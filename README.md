@@ -60,6 +60,12 @@ jupyter lab
 
 Los notebooks se corren en orden: 01 → 02 → 03. Cada uno lee los archivos con rutas relativas a `notebooks/`. El 03 también se puede abrir en Google Colab: su primera celda clona el repo.
 
+**App interactiva** (elige un viaje de prueba al azar y el modelo predice en vivo si dejará propina generosa):
+
+```bash
+streamlit run web/app.py
+```
+
 El informe y las diapositivas se generan a partir de lo que guardan los notebooks en `figuras/`:
 
 ```bash
@@ -83,4 +89,5 @@ datos/             datos_limpios.parquet, datos_preparados.parquet
 notebooks/         01, 02, 03
 figuras/           gráficas y tablas que van al informe
 informe/           informe.pdf, presentacion.pptx y generar.py
+web/               app.py (app interactiva con Streamlit)
 ```
