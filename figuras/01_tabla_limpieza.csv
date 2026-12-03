@@ -1,0 +1,10 @@
+Paso,Filas,Eliminadas,% eliminado,% del total crudo
+0. Datos crudos (3 meses concatenados),121853,0,0.0,100.0
+1. Quitar columna ehail_fee (vacía),121853,0,0.0,100.0
+2. Quitar duplicados,121853,0,0.0,100.0
+3. Fechas entre 01/01 y 31/03/2026,121848,5,0.0041033048016872785,99.99589669519831
+4. Solo payment_type == 1 (tarjeta),78950,42898,35.20615849254809,64.79118281864213
+5. Quitar filas con nulos,78948,2,0.00253324889170361,64.78954149672145
+"6. trip_distance > 0, fare_amount > 0, tip_amount ≥ 0",76396,2552,3.232507473273547,62.695214725940275
+7. Duración entre 1 y 180 min,75296,1100,1.4398659615686684,61.79248766956907
+8. Outliers: distancia ≤ 23.55 y tarifa ≤ 120.00 (p99.9),75189,107,0.14210582235444114,61.70467694681296
