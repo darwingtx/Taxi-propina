@@ -64,7 +64,7 @@ Los notebooks se corren en orden: 01 → 02 → 03. Cada uno lee los archivos co
 
 - **Modelos:** Dummy (línea base), Regresión logística y Random Forest. Nada más.
 - **Transformación:** `log1p` en distancia, tarifa y duración, y `StandardScaler`.
-- **División:** 70 / 15 / 15 estratificada, con `random_state=42`.
+- **División:** 75 % entrenamiento / 25 % prueba, estratificada, con `random_state=42`. La validación se hace con validación cruzada de 5 pliegues dentro del entrenamiento.
 - **Todo número, gráfica o conclusión del informe debe salir de una celda ejecutada.** Nada de cifras escritas a mano.
 - Antes de hacer push: *Reiniciar y ejecutar todo*, y que el notebook corra sin errores.
 

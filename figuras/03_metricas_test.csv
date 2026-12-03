@@ -1,0 +1,2 @@
+,accuracy,precision,recall,f1,roc_auc,accuracy_dummy
+Random Forest (max_depth=12),0.706,0.667,0.594,0.628,0.75,0.582
